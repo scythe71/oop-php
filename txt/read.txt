@@ -1,0 +1,208 @@
+/* All page */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body {
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    background-image: url('images/Bg.jpg');
+    background-size: cover;
+    font-family: "Open Sans", sans-serif;
+    color: #333;
+}
+
+/* Header - Fixed Height */
+.head-list {
+    height: 100px;
+    flex-shrink: 0;
+    position: relative;
+    /* DEBUG: Tambah background untuk lihat area header */
+    background: rgba(255,0,0,0.2);
+}
+
+.nav-left {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.nav-left img{
+    width: 50px;
+    height: 50px;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ccc;
+}
+
+.footer-content {
+    padding: 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+.my-list {
+    flex: 1;
+    margin:0 auto 30px;
+    background-color: white;
+    border-radius: 16px;
+
+    width: 85%;
+    padding: 20px 30px;
+}
+
+.my-list h4 {
+    margin: 8px 0px 20px;
+    font-size: 25px;
+    color: #4a90e2;
+}
+
+.my-list nav {
+    margin: 20px 0 0;
+    padding: 15px 0 0;
+    font-size: 15px;
+}
+
+.my-list nav a{
+    background-color: #4a90e2;
+    padding: 10px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.my-list td a {
+    padding: 8px 10px;
+    color: #4a90e2;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.my-list nav a:hover {
+    background-color: #357ABD;
+}
+
+.my-list td a:hover {
+    background-color: #e0e0e0;
+}
+
+.my-list table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+.my-list th {
+    background-color: #d6e9ff;
+}
+
+.my-list td {
+    max-width: 320px; /* Batas lebar kolom */
+    white-space: nowrap; /* Jangan pindah baris */
+    overflow: hidden; /* Sembunyikan kelebihan */
+    text-overflow: ellipsis; /* Tambah ... */
+}
+
+.my-list th, td {
+    padding: 10px 10px;
+    text-align: left;
+    font-family: 'Inter';
+    font-weight: 400;
+    font-size: 14px;
+    color: #4a4a4a;
+    border: 0.3px solid;
+    border-color: #c5c5c5;
+}
+
+.my-list tr:hover {
+    background-color: #f0f8ff;
+}
+
+.action-icon {
+    text-align: center;
+}
+
+.eye-icon {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.eye-icon i {
+    margin: 0;
+    color: #4a90e2;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.eye-icon i:hover {
+    background-color: #e0e0e0;
+}
+
+.th-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.th-flex i {
+    margin: -10px -7px; /*Agar child ini dikecualikan dari padding parent*/
+    border-radius: 6px;
+    color: rgb(95, 95, 95);
+    padding: 8px 10px;
+    transition: background-color 0.3s ease;
+}
+
+.th-flex i:hover {
+    background-color: #b9d4fd;
+}
+
+#pagination-controls {
+    font-family: "Inter";
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+#pagination-controls button {
+    padding: 8px 8px;
+    margin: 0 5px;
+    cursor: pointer;
+    color: #ffffff;
+    background-color: #4a90e2;
+    border-radius: 6px;
+    border: 0;
+    transition: background-color 0.3 ease;
+}
+
+#pagination-controls button:hover {
+    background-color: #357ABD;
+}
+
+#pagination-controls button:disabled {
+    background-color: #d6e9ff;
+    cursor: not-allowed;
+}
+
+.fa-sort-up.sorted, .fa-sort-down.sorted {
+    transform: scale(1.2);
+    color: #000000;
+    margin-left: -1px;
+}
+
+.fa-sort, .eye-icon {
+    cursor: pointer;
+}

@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body {
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    background-image: url('images/Bg.jpg');
+    background-size: cover;
+    font-family: "Open Sans", sans-serif;
+    color: #333;
+}
+
+/* Header - Fixed Height */
+.head-list {
+    height: 100px;
+    flex-shrink: 0;
+    position: relative;
+    /* DEBUG: Tambah background untuk lihat area header */
+    /* background: rgba(255,0,0,0.2); */
+}
+
+.nav-left {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.nav-left img{
+    width: 50px;
+    height: 50px;
+}
+
+/* Main Content Area - Flex Grow */
+.center-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* DEBUG: Tambah background untuk lihat area content */
+    /* background: rgba(0,255,0,0.2); */
+    min-height: 0; /* Penting untuk flex items */
+}
+
+/* PERBAIKAN UTAMA: Edit List Centering */
+.edit-list {
+    background-color: white;
+    padding: 20px 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px; /* Batasi lebar maksimum */
+    box-shadow: -20px 20px 10px rgba(0,0,0,0.4); /* Tambah shadow seperti center-block */
+    /* Hapus margin dan flex: 1 yang konflik */
+    /* DEBUG: Tambah border untuk lihat ukuran exact */
+    /* border: 2px solid blue; */
+}
+
+.edit-list h4 {
+    margin: 8px 0px 20px;
+    font-size: 25px;
+    color: #4a90e2;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grid label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-grid input,
+.form-grid select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Inter';
+}
+
+.form-group.buttons {
+    grid-column: span 2;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.form-group.buttons input[name="save"] {
+    padding: 10px 20px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-group.buttons input[name="save"]:hover {
+    background-color: #357ABD;
+}
+
+.form-group.buttons input[name="cancel"] {
+    padding: 10px 20px;
+    background-color: #e24a4a;
+    color: white;
+    border: none;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-group.buttons input[name="cancel"]:hover {
+    background-color: #bd3535;
+}

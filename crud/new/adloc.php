@@ -1,0 +1,52 @@
+<?php
+    session_start();
+    require_once "../comics.php";
+    require_once "../validation.php";
+
+    $crud = new Comics;
+    $validation = new Validation;
+    
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+        if(isset($_POST["add"])) {
+            $name = $crud->escape_string($_POST['name']);
+            $address = $crud->escape_string($_POST['address']);
+            $status_comic = $crud->escape_string($_POST["status_comic"]);
+            $status_read = $crud->escape_string($_POST["status_read"]);
+            $country = $crud->escape_string($_POST["country"]);
+            $content_rating = $crud->escape_string($_POST["content_rating"]);
+            $last_chapter = $_POST["last_chapter"];
+            $score = $_POST["score"];
+
+            $isValid = $validation->check_empty($_POST, ["name", "status_comic", "status_read", "country", "content_rating"]);
+            $isNumber = $validation->check_num($_POST, ["last_chapter", "score"]);
+            
+            if (!$isValid) {
+                header("Location: adist.php?null=1");
+                exit;
+            } elseif (!$isNumber) {
+                header("Location: adist.php?nnum=1");
+                exit;
+            } else {
+                $comics = $crud->insert("comics", [
+                    "name"              => $name,
+                    "status_comic"      => $status_comic,
+                    "status_read"       => $status_read,
+                    "country"           => $country,
+                    "content_rating"    => $content_rating,
+                    "score"             => $score,
+                    "last_chapter"      => $last_chapter,
+                    "address"           => $address,
+                ]);
+
+                if ($comics) {
+                    header("Location: my-list.php?tambah=1");
+                } else {
+                    echo "Failed to add a list!";
+                }
+            }
+        } elseif (isset($_POST["cancel"])) {
+            header("Location: my-list.php");
+        }
+    }
+?>
